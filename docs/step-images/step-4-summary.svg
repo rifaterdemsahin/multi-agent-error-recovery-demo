@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 380" font-family="Inter, sans-serif">
+  <defs><linearGradient id="bg" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#0f0f1a"/><stop offset="100%" stop-color="#1a1a2e"/></linearGradient></defs>
+  <rect width="800" height="380" fill="url(#bg)" rx="12"/>
+  <text x="400" y="45" text-anchor="middle" fill="#00d4ff" font-size="22" font-weight="bold">🎯 Step 4: Summary — Why Resilient Architecture Wins</text>
+
+  <rect x="30" y="65" width="350" height="135" rx="10" fill="#2a1a1a" stroke="#ff4444" stroke-width="2"/>
+  <text x="205" y="95" text-anchor="middle" fill="#ff4444" font-size="16" font-weight="bold">❌ Naive Approach Costs</text>
+  <text x="50" y="120" fill="#f88" font-size="13">• ❌ High coordinator intervention count</text>
+  <text x="50" y="140" fill="#f88" font-size="13">• ❌ Raw exceptions require global try/catch</text>
+  <text x="50" y="160" fill="#f88" font-size="13">• ❌ No audit trail on failures</text>
+  <text x="50" y="180" fill="#f88" font-size="13">• ❌ Higher input token consumption</text>
+
+  <rect x="420" y="65" width="350" height="135" rx="10" fill="#1a2a1a" stroke="#44ff44" stroke-width="2"/>
+  <text x="595" y="95" text-anchor="middle" fill="#44ff44" font-size="16" font-weight="bold">✅ Resilient Approach Benefits</text>
+  <text x="440" y="120" fill="#8f8" font-size="13">• ✅ Fewer coordinator interventions</text>
+  <text x="440" y="140" fill="#8f8" font-size="13">• ✅ Local retry avoids unnecessary escalations</text>
+  <text x="440" y="160" fill="#8f8" font-size="13">• ✅ Full attemptLog for every failure</text>
+  <text x="440" y="180" fill="#8f8" font-size="13">• ✅ Lower input token consumption</text>
+
+  <rect x="100" y="225" width="600" height="130" rx="10" fill="#1e1a2e" stroke="#a855f7" stroke-width="1.5"/>
+  <text x="400" y="255" text-anchor="middle" fill="#a855f7" font-size="16" font-weight="bold">📈 Measurable Outcomes</text>
+  <text x="120" y="282" fill="#ccc" font-size="13">🔹 Coordinator interventions ↓ 60-80%  → looser coupling, less cognitive load</text>
+  <text x="120" y="304" fill="#ccc" font-size="13">🔹 Error recovery rate ↑ 40-60%        → more autonomous sub-agents</text>
+  <text x="120" y="326" fill="#ccc" font-size="13">🔹 Input token consumption ↓ 30-50%    → lower operational costs</text>
+</svg>

@@ -1,0 +1,92 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 750" font-family="Inter, monospace" font-size="13">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#0f0f1a"/><stop offset="100%" stop-color="#1a1a2e"/></linearGradient>
+    <filter id="glow"><feDropShadow dx="0" dy="2" stdDeviation="4" flood-color="#00d4ff" flood-opacity="0.3"/></filter>
+    <marker id="arrow" viewBox="0 0 10 10" refX="10" refY="5" markerWidth="8" markerHeight="8" orient="auto"><path d="M0,0 L10,5 L0,10" fill="#888"/></marker>
+  </defs>
+  <rect width="1000" height="750" fill="url(#bg)" rx="12"/>
+  <text x="500" y="36" text-anchor="middle" fill="#00d4ff" font-size="18" font-weight="bold">🔄  Runtime Sequence — Naive ❌ vs Resilient ✅ Error Handling</text>
+
+  <!-- Lifelines -->
+  <text x="120" y="70" text-anchor="middle" fill="#00d4ff" font-weight="bold">Coordinator</text>
+  <line x1="120" y1="80" x2="120" y2="700" stroke="#00d4ff" stroke-width="1" stroke-dasharray="4,4" opacity="0.4"/>
+
+  <text x="400" y="70" text-anchor="middle" fill="#ff4444" font-weight="bold">Naive SubAgent ❌</text>
+  <line x1="400" y1="80" x2="400" y2="700" stroke="#ff4444" stroke-width="1" stroke-dasharray="4,4" opacity="0.4"/>
+
+  <text x="680" y="70" text-anchor="middle" fill="#44ff44" font-weight="bold">Resilient SubAgent ✅</text>
+  <line x1="680" y1="80" x2="680" y2="700" stroke="#44ff44" stroke-width="1" stroke-dasharray="4,4" opacity="0.4"/>
+
+  <text x="900" y="70" text-anchor="middle" fill="#a855f7" font-weight="bold">External Service</text>
+  <line x1="900" y1="80" x2="900" y2="700" stroke="#a855f7" stroke-width="1" stroke-dasharray="4,4" opacity="0.4"/>
+
+  <!-- Step 1 -->
+  <rect x="60" y="100" width="160" height="28" rx="6" fill="#1e2a4a" stroke="#00d4ff" stroke-width="1"/>
+  <text x="140" y="119" text-anchor="middle" fill="#fff" font-size="12">executeAll(tasks)</text>
+
+  <line x1="120" y1="128" x2="400" y2="160" stroke="#ff4444" stroke-width="1.5" marker-end="url(#arrow)"/>
+  <line x1="120" y1="128" x2="680" y2="160" stroke="#44ff44" stroke-width="1.5" marker-end="url(#arrow)"/>
+
+  <!-- Naive Failure -->
+  <rect x="60" y="140" width="180" height="24" rx="4" fill="none"/>
+  <text x="200" y="157" fill="#888" font-size="11">⬇️  dispatch task (both agents)</text>
+
+  <!-- Naive call external -->
+  <line x1="400" y1="175" x2="900" y2="200" stroke="#ff4444" stroke-width="1" marker-end="url(#arrow)" stroke-dasharray="3,3"/>
+  <rect x="410" y="180" width="140" height="18" rx="4" fill="#2a1a1a" stroke="#ff4444" stroke-width="1"/>
+  <text x="480" y="193" text-anchor="middle" fill="#f88" font-size="11">call() → ❌ ERROR</text>
+
+  <line x1="900" y1="218" x2="400" y2="240" stroke="#ff4444" stroke-width="1" marker-end="url(#arrow)" stroke-dasharray="3,3"/>
+
+  <!-- Naive throw -->
+  <rect x="310" y="245" width="180" height="24" rx="4" fill="#3a1111" stroke="#ff4444" stroke-width="1"/>
+  <text x="400" y="261" text-anchor="middle" fill="#ff6666" font-size="12">💥  raw throw (no catch)</text>
+
+  <line x1="400" y1="269" x2="120" y2="295" stroke="#ff4444" stroke-width="2" marker-end="url(#arrow)"/>
+  <rect x="30" y="280" width="180" height="24" rx="4" fill="#3a1111" stroke="#ff4444" stroke-width="1"/>
+  <text x="120" y="296" text-anchor="middle" fill="#ff6666" font-size="12">🚨  CoordinatorIntervention++</text>
+
+  <!-- Resilient retry -->
+  <line x1="680" y1="175" x2="900" y2="320" stroke="#44ff44" stroke-width="1" marker-end="url(#arrow)" stroke-dasharray="3,3"/>
+  <rect x="690" y="300" width="140" height="18" rx="4" fill="#1a2a1a" stroke="#44ff44" stroke-width="1"/>
+  <text x="760" y="313" text-anchor="middle" fill="#8f8" font-size="11">call() → ❌ ERROR</text>
+
+  <line x1="900" y1="338" x2="680" y2="355" stroke="#44ff44" stroke-width="1" marker-end="url(#arrow)" stroke-dasharray="3,3"/>
+
+  <rect x="580" y="345" width="200" height="24" rx="4" fill="#1a2a1a" stroke="#ffaa00" stroke-width="1"/>
+  <text x="680" y="361" text-anchor="middle" fill="#ffcc44" font-size="12">🔄  retry #1 (transient)</text>
+
+  <!-- Retry call -->
+  <line x1="680" y1="369" x2="900" y2="395" stroke="#44ff44" stroke-width="1" marker-end="url(#arrow)" stroke-dasharray="3,3"/>
+  <rect x="690" y="380" width="140" height="18" rx="4" fill="#1a2a1a" stroke="#44ff44" stroke-width="1"/>
+  <text x="760" y="393" text-anchor="middle" fill="#8f8" font-size="11">call() → ✅ OK</text>
+
+  <line x1="900" y1="413" x2="680" y2="433" stroke="#44ff44" stroke-width="1" marker-end="url(#arrow)"/>
+
+  <!-- Resilient success -->
+  <rect x="580" y="423" width="200" height="24" rx="4" fill="#1a3a1a" stroke="#44ff44" stroke-width="1"/>
+  <text x="680" y="439" text-anchor="middle" fill="#8f8" font-size="12">✅  localRecovery++ (retry)</text>
+
+  <line x1="680" y1="447" x2="120" y2="475" stroke="#44ff44" stroke-width="1.5"/>
+  <rect x="30" y="460" width="180" height="24" rx="4" fill="#1a3a1a" stroke="#44ff44" stroke-width="1"/>
+  <text x="120" y="476" text-anchor="middle" fill="#8f8" font-size="12">📬  Result {SUCCESS}</text>
+
+  <!-- Fatal in resilient -->
+  <rect x="510" y="510" width="340" height="24" rx="4" fill="#1a2a1a" stroke="#ffaa00" stroke-width="1"/>
+  <text x="680" y="526" text-anchor="middle" fill="#ffcc44" font-size="12">🔁  retries exhausted OR fatal error → escalate</text>
+
+  <rect x="530" y="545" width="300" height="24" rx="4" fill="#1a3a1a" stroke="#44ff44" stroke-width="1"/>
+  <text x="680" y="561" text-anchor="middle" fill="#8f8" font-size="12">📦  Result {FAILURE, attemptLog, errorContext}</text>
+
+  <line x1="680" y1="569" x2="120" y2="595" stroke="#44ff44" stroke-width="1.5"/>
+  <rect x="25" y="580" width="195" height="24" rx="4" fill="#3a3a1a" stroke="#ffaa00" stroke-width="1"/>
+  <text x="120" y="596" text-anchor="middle" fill="#ffcc44" font-size="12">📬  structured Result</text>
+
+  <!-- Legend -->
+  <rect x="30" y="640" width="940" height="90" rx="8" fill="#1a1a2e" stroke="#333" stroke-width="1"/>
+  <text x="50" y="662" fill="#aaa" font-size="12">Legend:</text>
+  <rect x="130" y="650" width="14" height="14" rx="2" fill="#ff4444"/><text x="150" y="662" fill="#ccc" font-size="11">Naive path</text>
+  <rect x="260" y="650" width="14" height="14" rx="2" fill="#44ff44"/><text x="280" y="662" fill="#ccc" font-size="11">Resilient path</text>
+  <rect x="420" y="650" width="14" height="14" rx="2" fill="#a855f7"/><text x="440" y="662" fill="#ccc" font-size="11">External service</text>
+  <text x="50" y="700" fill="#888" font-size="11">💡 Key insight: Resilient agents catch transient errors locally, retry, and return structured Result objects. Only necessary escalations reach the coordinator.</text>
+</svg>

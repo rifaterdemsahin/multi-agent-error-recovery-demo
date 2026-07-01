@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 400" font-family="Inter, sans-serif">
+  <defs><linearGradient id="bg" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#0f0f1a"/><stop offset="100%" stop-color="#1a1a2e"/></linearGradient></defs>
+  <rect width="800" height="400" fill="url(#bg)" rx="12"/>
+  <text x="400" y="45" text-anchor="middle" fill="#00d4ff" font-size="22" font-weight="bold">🔍 Step 0: The Core Problem — Error Bubbling in Multi-Agent Systems</text>
+
+  <rect x="30" y="70" width="350" height="140" rx="10" fill="#2a1a1a" stroke="#ff4444" stroke-width="2"/>
+  <text x="205" y="100" text-anchor="middle" fill="#ff4444" font-size="16" font-weight="bold">❌ The Anti-Pattern</text>
+  <text x="50" y="125" fill="#f88" font-size="13">• Sub-agents throw raw exceptions on ANY failure</text>
+  <text x="50" y="145" fill="#f88" font-size="13">• No local retry, no fallback, no graceful degradation</text>
+  <text x="50" y="165" fill="#f88" font-size="13">• Coordinator catches everything → high cognitive load</text>
+  <text x="50" y="185" fill="#f88" font-size="13">• O(n) escalations → n = total failures → 💥</text>
+
+  <rect x="420" y="70" width="350" height="140" rx="10" fill="#1a2a1a" stroke="#44ff44" stroke-width="2"/>
+  <text x="595" y="100" text-anchor="middle" fill="#44ff44" font-size="16" font-weight="bold">✅ The Solution</text>
+  <text x="440" y="125" fill="#8f8" font-size="13">• Sub-agents implement local error recovery</text>
+  <text x="440" y="145" fill="#8f8" font-size="13">• Retry transient errors (up to 2 attempts)</text>
+  <text x="440" y="165" fill="#8f8" font-size="13">• Return structured Result objects (never raw throws)</text>
+  <text x="440" y="185" fill="#8f8" font-size="13">• Escalate only truly fatal errors with full audit log</text>
+
+  <rect x="100" y="240" width="600" height="130" rx="10" fill="#1e1a2e" stroke="#a855f7" stroke-width="1.5"/>
+  <text x="400" y="270" text-anchor="middle" fill="#a855f7" font-size="16" font-weight="bold">🎯 Architectural Goals</text>
+  <text x="120" y="295" fill="#ccc" font-size="13">1. Minimize coordinator interventions → reduce coupling &amp; cognitive overhead</text>
+  <text x="120" y="315" fill="#ccc" font-size="13">2. Maximize local error recovery → improve system resilience &amp; autonomy</text>
+  <text x="120" y="335" fill="#ccc" font-size="13">3. Structured results with audit trails → enable observability without raw exceptions</text>
+  <text x="120" y="355" fill="#ccc" font-size="13">4. Input token savings → less coordinator-subagent chatter means lower costs</text>
+</svg>

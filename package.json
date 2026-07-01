@@ -1,0 +1,13 @@
+{
+  "name": "multi-agent-error-recovery-demo",
+  "version": "1.0.0",
+  "description": "Architectural demonstration: local error recovery vs naive bubbling in multi-agent orchestration",
+  "type": "module",
+  "main": "demo.js",
+  "scripts": {
+    "start": "node demo.js",
+    "naive": "node demo.js --naive",
+    "resilient": "node demo.js --resilient"
+  },
+  "license": "MIT"
+}
